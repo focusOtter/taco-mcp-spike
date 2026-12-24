@@ -29,3 +29,31 @@ deliverable. Each entry: what happened, what it cost, what changed.*
     (mcp-handler 2.6.0, @auth0/auth0-api-js 1.8.0,
     @modelcontextprotocol/server 2.6.0) — noted so Devin's production
     build can pin deliberately.
+- **Auth0 dashboard, Dec 2026 vs. the workshop friction log** (tenant
+  `liendo-mcp-demo-apps`, US-5 dev tenant; setup driven via browser,
+  every step verified by page reload):
+  - DCR + CIMD are **checkboxes** now, labeled "Dynamic Client
+    Registration" and "Client ID Metadata Document (CIMD) Registration";
+    auto-save confirmed. A third, separate "Dynamic CIMD (EARLY ACCESS)"
+    checkbox exists — left off.
+  - Connection promotion: the "Promote Connection to Domain Level"
+    checkbox hides under an **Advanced** section on google-oauth2's
+    Settings tab, but sits plainly on the database connection's tab.
+    Both needed the explicit sticky-bar Save, as the old log said.
+  - **Create API has no confirmation step**: picking the RFC 9068 JWT
+    profile creates the API immediately and navigates away, so policy
+    fields in the creation form can't be finished there — set them in
+    the API's Settings tab afterward.
+  - The two policy sections save differently: Application Access Policy
+    **auto-saves** on selection; Default Permissions needs the explicit
+    sticky-bar Save. Inconsistent, and easy to half-do — the old trap is
+    alive, just wearing new clothes.
+  - **The Default Permissions picker barely shows selection** (a thin
+    blue border on the pill). First attempt's clicks silently didn't
+    select; caught only because we reloaded and re-checked. Used the
+    picker's "Select: All" link instead. Verify-by-reload is not
+    optional.
+  - The old log's "sticky unsaved-changes bar lingers after saving" did
+    NOT reproduce this time — bar cleared on save.
+  - google-oauth2 warns it's using Auth0 dev keys (fine for a spike,
+    would need real Google credentials for production).
