@@ -70,3 +70,22 @@ deliverable. Each entry: what happened, what it cost, what changed.*
 - **Sign-up verification**: creating the test user (focusotter@muse.ai)
   in the Auth0 hosted page sent a "Verify your email" message within
   seconds — landed in Edison's Muse Mail inbox as designed.
+- **MCPJam end-to-end: PASSED (Dec 24, 2026).** After DCR registration,
+  sign-up (focusotter@muse.ai), and consent, MCPJam connected and:
+  `list_tacos` returned the full menu; `place_order` (2× al-pastor)
+  returned "Order TM-1001 placed! … total $9.00"; `list_orders` showed
+  the order keyed to the test user's sub — per-user isolation visible
+  in the output. Reconnecting later reused the granted authorization
+  with no new login/consent. Both scopes proven in practice (read and
+  write tools both succeeded).
+- **OAuth Debugger caveat for the video**: MCPJam's debugger only
+  traces a *fresh* flow — opening it after the fact showed "No activity
+  yet." When recording, start the debugger BEFORE the first connect so
+  the 401 → metadata → registration → token steps are captured.
+- **Still unchecked**: the negative scope test (a token without
+  orders:write must fail place_order). Needs a second registration with
+  restricted scopes; carried into the production pass.
+- **Process note**: the first MCPJam browser session wedged at the
+  consent page (state needs_user; resume messages never landed) after
+  the user clicked the tab mid-flow. A fresh session in the same
+  browser picked everything up cleanly — MCPJam + Auth0 state survived.
