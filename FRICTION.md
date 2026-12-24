@@ -57,3 +57,16 @@ deliverable. Each entry: what happened, what it cost, what changed.*
     NOT reproduce this time — bar cleared on save.
   - google-oauth2 warns it's using Auth0 dev keys (fine for a spike,
     would need real Google credentials for production).
+- **MCPJam registration strategies**: MCPJam's default "Automatic"
+  strategy used **CIMD** (client_id = its client-metadata URL,
+  https://www.mcpjam.com/.well-known/oauth/client-metadata.json) and
+  Auth0 rejected it with **"Unknown client"** — even though CIMD
+  registration is enabled on the tenant. Switching MCPJam to explicit
+  **Dynamic Client Registration (DCR)** worked immediately. Open
+  question for the playbook: is Auth0's CIMD support gated behind the
+  separate "Dynamic CIMD (EARLY ACCESS)" checkbox we left off? Test in
+  the production pass; for now the guide should tell readers to pick
+  DCR in MCPJam.
+- **Sign-up verification**: creating the test user (focusotter@muse.ai)
+  in the Auth0 hosted page sent a "Verify your email" message within
+  seconds — landed in Edison's Muse Mail inbox as designed.
