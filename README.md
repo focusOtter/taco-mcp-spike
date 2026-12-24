@@ -19,7 +19,7 @@ building — last updated 2026-12-24
 
 ## Links
 
-- Live site / demo: deployed on Vercel (URL lands here once the first deploy is up)
+- Live site / demo: https://taco-mcp-spike.vercel.app (MCP endpoint: https://taco-mcp-spike.vercel.app/mcp)
 - Source material: the read-aloud script draft + friction logs in Michael's Drive; code reference: `mtliendo/anna-dog-grooming-workshop` (branch `phase-3-mcp`)
 - Series: this spike feeds the "How to Create an MCP Server on Auth0" how-to (see `focusOtter/content`, issue #1)
 
