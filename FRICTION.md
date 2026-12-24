@@ -89,3 +89,19 @@ deliverable. Each entry: what happened, what it cost, what changed.*
   consent page (state needs_user; resume messages never landed) after
   the user clicked the tab mid-flow. A fresh session in the same
   browser picked everything up cleanly — MCPJam + Auth0 state survived.
+- **Muse as a client: WORKS, via manual registration (Dec 24, 2026).**
+  Muse's DCR connect link failed for this server too ("Missing
+  required parameters") — the third provider to fail identically
+  (Suno, fal, and this one). Decoding Muse's generated DCR spec
+  showed malformed field names (`issuer_doman`,
+  `token_endpoint_method`). A non-DCR link rendered a client-ID form
+  fine, so the breakage is in Muse's DCR path specifically. Workaround
+  that worked: pre-create a Native application in the tenant with the
+  Muse callback URL, paste its Client ID into the connect form. After
+  that, list_tacos / place_order / list_orders all succeeded from
+  Edison's chat. The custom connector lives at
+  ~/workspace/custom-connectors/custom.taco-mcp-spike/.
+- **Cold-start amnesia observed**: the second client's first order was
+  TM-1001 again — the in-memory store had reset between test sessions.
+  Expected for this spike (documented in the README); Devin's
+  production version needs the real database.
