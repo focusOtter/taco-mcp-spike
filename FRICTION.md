@@ -105,3 +105,26 @@ deliverable. Each entry: what happened, what it cost, what changed.*
   TM-1001 again — the in-memory store had reset between test sessions.
   Expected for this spike (documented in the README); Devin's
   production version needs the real database.
+- **CIMD: PROVEN (Dec 24, 2026) — the open question is closed.** Auth0
+  gates CIMD behind the separate tenant setting "Dynamic CIMD
+  Registration" (EARLY ACCESS): "third-party applications can register
+  dynamically in your tenant by providing the URL to their Client ID
+  Metadata Document." With it enabled, a completely fresh MCPJam
+  connection (old server deleted, no stored account) using the
+  Automatic strategy completed a pure CIMD flow: Auth0 fetched and
+  validated MCPJam's metadata document, the OAuth trace logged
+  "Authorization Server Fetches CIMD" and "Client Credentials Received —
+  Client ID Metadata Document", consent was granted, tools worked.
+  Evidence on the Auth0 side: a new application "MCPJam" appeared with
+  THIRD-PARTY and CIMD badges and "Created using Client ID Metadata
+  Document (CIMD)"; tenant logs show "Create a dynamic CIMD client"
+  followed by Success Login and Success Exchange. Nuance: the client_id
+  in the flow is the metadata URL, but Auth0 also assigns an internal
+  tpc_... client ID in its own records (shown as the app Client ID,
+  with the URL as "External Client ID"). Guide guidance: tell readers
+  to enable BOTH CIMD checkboxes — the plain "Client ID Metadata
+  Document (CIMD) Registration" one alone was not enough (MCPJam got
+  "Unknown client" with only that one on).
+- **MCPJam display caveat**: its model-rendered chat view once presented
+  an invented menu (wrong items/prices). The raw Tools view returns the
+  server's literal output. For the video, quote the Tools view.
