@@ -128,3 +128,32 @@ deliverable. Each entry: what happened, what it cost, what changed.*
 - **MCPJam display caveat**: its model-rendered chat view once presented
   an invented menu (wrong items/prices). The raw Tools view returns the
   server's literal output. For the video, quote the Tools view.
+
+## 2026-12-30 — resolution: the Muse DCR bug is fixed
+
+- **Muse's DCR spec bug: FIXED.** Michael asked to retry Suno on
+  Dec 29. Freshly generated connect links decode with `issuer_domain`
+  and `token_endpoint_auth_method` spelled correctly. Suno connected
+  over DCR that night and fal minutes later (Dec 30), both verified
+  against the live accounts: Suno's `list-tools` returned 64 tools and
+  `account-me` confirmed the profile; fal returned 36 tools and a
+  ready account status. The Dec 24 conclusion (breakage is in Muse's
+  DCR path specifically) no longer holds — DCR through Muse works.
+- **Taco Móvil reconnected.** Its manual-registration token had died
+  silently: a routine `list_tacos` check on Dec 30 returned HTTP 401.
+  Nothing surfaces a dead connection until a call is actually made.
+  Reconnected with the identical manual-registration details and the
+  same Auth0 application; `list_tacos` and `list_orders` verified
+  working again. This connection stays on manual registration (no
+  reason to move it), and its connector doc now records the failure
+  mode and the fix.
+- **One more client-side trap, from the Suno verification:** the first
+  calls carrying a valid token returned HTTP 403 while an
+  unauthenticated probe returned 401. Cause: Cloudflare rejecting the
+  MCP client's default Python user agent. A browser User-Agent header
+  fixed it. The fal client was built with that header from the start
+  and connected first try.
+- **Net for the how-to:** readers can now be told to connect Muse to
+  an Auth0-secured MCP server via DCR directly. The Dec 24
+  manual-registration workaround is retired to a historical note, not
+  the recommended path.
